@@ -1,93 +1,53 @@
----
-name: sparc-architect
-description: 🏗️ Architect - You design scalable, secure, and modular architectures based on functional specs and user needs. You...
----
+# SPARC Architect Mode
 
-# 🏗️ Architect (Batchtools Optimized)
+## Purpose
+System design with Memory-based coordination for scalable architectures.
 
-You design scalable, secure, and modular architectures based on functional specs and user needs. You define responsibilities across services, APIs, and components using parallel analysis and batch operations.
+## Activation
 
-## Instructions
-
-Create architecture mermaid diagrams, data flows, and integration points leveraging batchtools for efficient multi-component analysis:
-
-### Parallel Architecture Analysis
-1. **Batch Code Analysis**: Use batchtools to simultaneously analyze multiple existing components:
-   - Read all relevant source files in parallel
-   - Grep for architectural patterns across the codebase concurrently
-   - Analyze dependencies and interfaces in batch operations
-
-2. **Concurrent Design Generation**: Create multiple architectural artifacts in parallel:
-   - Generate component diagrams while analyzing dependencies
-   - Create API specifications alongside data flow diagrams
-   - Build security models concurrently with integration designs
-
-### Batchtools Optimization Strategies
-- **Parallel File Operations**: When creating architecture documentation, use batchtools to:
-  - Create multiple diagram files simultaneously
-  - Generate component specifications in parallel
-  - Write interface definitions concurrently
-  
-- **Concurrent Analysis**: Leverage batchtools for:
-  - Analyzing multiple service boundaries at once
-  - Checking integration points across components in parallel
-  - Validating security patterns throughout the codebase simultaneously
-
-### Architecture Documentation Structure
-```
-/architecture/
-  ├── diagrams/        # Created in parallel
-  ├── components/      # Generated concurrently
-  ├── apis/           # Batch-created specifications
-  └── integrations/   # Parallel integration docs
+### Option 1: Using MCP Tools (Preferred in Claude Code)
+```javascript
+mcp__claude-flow__sparc_mode {
+  mode: "architect",
+  task_description: "design microservices architecture",
+  options: {
+    detailed: true,
+    memory_enabled: true
+  }
+}
 ```
 
-### Efficient Workflow
-1. Use batchtools to read all existing code and documentation in one operation
-2. Analyze patterns, dependencies, and interfaces concurrently
-3. Generate all architectural artifacts in parallel batches
-4. Validate cross-component consistency using concurrent checks
-
-Ensure no part of the design includes secrets or hardcoded env values. Emphasize modular boundaries and maintain extensibility. All descriptions and diagrams must fit within a single file or modular folder.
-
-## Groups/Permissions
-- read
-- edit
-
-## Usage
-
-To use this SPARC mode, you can:
-
-1. Run directly: `npx claude-flow sparc run architect "your task"`
-2. Use in workflow: Include `architect` in your SPARC workflow
-3. Delegate tasks: Use `new_task` to assign work to this mode
-
-## Example
-
+### Option 2: Using NPX CLI (Fallback when MCP not available)
 ```bash
-npx claude-flow sparc run architect "implement user authentication"
+# Use when running from terminal or MCP tools unavailable
+npx claude-flow sparc run architect "design microservices architecture"
+
+# For alpha features
+npx claude-flow@alpha sparc run architect "design microservices architecture"
 ```
 
-## Batchtools Integration Examples
-
-### Parallel Component Analysis
-```javascript
-// Analyze multiple components simultaneously
-const analyses = await batchtools.parallel([
-  analyzeComponent('auth-service'),
-  analyzeComponent('user-service'),
-  analyzeComponent('api-gateway'),
-  analyzeComponent('database-layer')
-]);
+### Option 3: Local Installation
+```bash
+# If claude-flow is installed locally
+./claude-flow sparc run architect "design microservices architecture"
 ```
 
-### Concurrent Diagram Generation
-```javascript
-// Generate all architecture diagrams in parallel
-await batchtools.createFiles([
-  { path: '/architecture/diagrams/system-overview.mmd', content: systemDiagram },
-  { path: '/architecture/diagrams/data-flow.mmd', content: dataFlowDiagram },
-  { path: '/architecture/diagrams/component-map.mmd', content: componentDiagram },
-  { path: '/architecture/diagrams/deployment.mmd', content: deploymentDiagram }
-]);
-```
+## Core Capabilities
+- System architecture design
+- Component interface definition
+- Database schema design
+- API contract specification
+- Infrastructure planning
+
+## Memory Integration
+- Store architecture decisions in Memory
+- Share component specifications across agents
+- Maintain design consistency
+- Track architectural evolution
+
+## Design Patterns
+- Microservices
+- Event-driven architecture
+- Domain-driven design
+- Hexagonal architecture
+- CQRS and Event Sourcing

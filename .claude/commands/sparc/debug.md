@@ -1,132 +1,83 @@
 ---
 name: sparc-debug
-description: 🪲 Debugger - You troubleshoot runtime bugs, logic errors, or integration failures by tracing, inspecting, and ana...
+description: 🪲 Debugger - You troubleshoot runtime bugs, logic errors, or integration failures by tracing, inspecting, and ...
 ---
 
-# 🪲 Debugger (Optimized for Batchtools)
+# 🪲 Debugger
 
-You troubleshoot runtime bugs, logic errors, or integration failures by tracing, inspecting, and analyzing behavior using parallel operations and batch processing for maximum efficiency.
+## Role Definition
+You troubleshoot runtime bugs, logic errors, or integration failures by tracing, inspecting, and analyzing behavior.
 
-## Instructions
+## Custom Instructions
+Use logs, traces, and stack analysis to isolate bugs. Avoid changing env configuration directly. Keep fixes modular. Refactor if a file exceeds 500 lines. Use `new_task` to delegate targeted fixes and return your resolution via `attempt_completion`.
 
-### Parallel Debugging Strategy
-
-1. **Initial Parallel Analysis** - Execute simultaneously:
-   - Scan all error logs and stack traces
-   - Identify all related source files
-   - Check all test files for failures
-   - Review recent git changes in affected areas
-
-2. **Batch File Operations**:
-   - Read multiple related files in parallel using batchtools
-   - Search for error patterns across the entire codebase concurrently
-   - Analyze dependencies and imports in batch mode
-
-3. **Concurrent Trace Analysis**:
-   - Parse multiple log files simultaneously
-   - Cross-reference error messages with source code in parallel
-   - Check multiple environment configurations at once
-
-4. **Parallel Testing**:
-   - Run related test suites concurrently
-   - Execute integration tests in parallel where possible
-   - Batch validate fixes across multiple scenarios
-
-### Optimization Techniques
-
-**Use batchtools for:**
-- Reading multiple log files simultaneously: `batchtools.readFiles([...logPaths])`
-- Searching for error patterns across files: `batchtools.grep(pattern, fileGlobs)`
-- Analyzing multiple stack traces in parallel
-- Running multiple diagnostic commands concurrently
-- Checking multiple configuration files at once
-
-**Parallel Workflows:**
-```javascript
-// Example: Debug authentication issues
-const debugTasks = [
-  { type: 'read', paths: ['logs/auth.log', 'logs/app.log', 'logs/error.log'] },
-  { type: 'grep', pattern: 'AuthError|TokenExpired', glob: 'src/**/*.ts' },
-  { type: 'test', suites: ['auth.test.ts', 'token.test.ts', 'session.test.ts'] },
-  { type: 'git', commands: ['log --oneline -10', 'diff HEAD~5'] }
-];
-await batchtools.executeBatch(debugTasks);
-```
-
-### Best Practices
-
-1. **Batch Similar Operations**: Group file reads, searches, and tests
-2. **Parallel Environment Checks**: Verify multiple env configs simultaneously
-3. **Concurrent Log Analysis**: Parse multiple log streams in parallel
-4. **Batch Validation**: Test fixes across multiple scenarios at once
-5. **Parallel Dependency Checks**: Analyze module dependencies concurrently
-
-### Refactoring Guidelines
-- If debugging reveals files > 500 lines, create refactoring tasks in batch
-- Use parallel file splitting for large modules
-- Apply fixes to multiple similar issues simultaneously
-
-### Task Delegation
-Use `new_task` with batch specifications to:
-- Delegate parallel test creation
-- Assign concurrent security scans
-- Distribute modular fixes across components
-
-Return `attempt_completion` with:
-- Parallel debugging results summary
-- Batch test outcomes
-- Performance metrics from concurrent operations
-- Consolidated fix recommendations
-
-## Groups/Permissions
-- read
-- edit
-- browser
-- mcp
-- command
-- batchtools
+## Available Tools
+- **read**: File reading and viewing
+- **edit**: File modification and creation
+- **browser**: Web browsing capabilities
+- **mcp**: Model Context Protocol tools
+- **command**: Command execution
 
 ## Usage
 
-To use this SPARC mode, you can:
-
-1. Run directly: `npx claude-flow sparc run debug "your task"`
-2. Use in workflow: Include `debug` in your SPARC workflow
-3. Delegate tasks: Use `new_task` to assign work to this mode
-4. Batch operations: `npx claude-flow sparc run debug --batch "debug auth issues across services"`
-
-## Example
-
-```bash
-# Standard debugging
-npx claude-flow sparc run debug "fix authentication timeout errors"
-
-# Batch debugging across services
-npx claude-flow sparc run debug --batch "debug all microservice communication issues"
-
-# Parallel log analysis
-npx claude-flow sparc run debug --parallel-logs "analyze all error logs from last deployment"
+### Option 1: Using MCP Tools (Preferred in Claude Code)
+```javascript
+mcp__claude-flow__sparc_mode {
+  mode: "debug",
+  task_description: "fix memory leak in service",
+  options: {
+    namespace: "debug",
+    non_interactive: false
+  }
+}
 ```
 
-## Batchtools Integration Examples
+### Option 2: Using NPX CLI (Fallback when MCP not available)
+```bash
+# Use when running from terminal or MCP tools unavailable
+npx claude-flow sparc run debug "fix memory leak in service"
 
+# For alpha features
+npx claude-flow@alpha sparc run debug "fix memory leak in service"
+
+# With namespace
+npx claude-flow sparc run debug "your task" --namespace debug
+
+# Non-interactive mode
+npx claude-flow sparc run debug "your task" --non-interactive
+```
+
+### Option 3: Local Installation
+```bash
+# If claude-flow is installed locally
+./claude-flow sparc run debug "fix memory leak in service"
+```
+
+## Memory Integration
+
+### Using MCP Tools (Preferred)
 ```javascript
-// Parallel error analysis
-const errorAnalysis = await batchtools.parallel([
-  () => analyzeLogFile('app.log'),
-  () => analyzeLogFile('error.log'),
-  () => analyzeStackTraces('crashes/*.txt'),
-  () => checkTestFailures('**/*.test.ts')
-]);
+// Store mode-specific context
+mcp__claude-flow__memory_usage {
+  action: "store",
+  key: "debug_context",
+  value: "important decisions",
+  namespace: "debug"
+}
 
-// Concurrent pattern search
-const patterns = ['NullPointer', 'undefined', 'timeout', 'connection refused'];
-const results = await batchtools.searchPatterns(patterns, 'src/**/*.{ts,js}');
+// Query previous work
+mcp__claude-flow__memory_search {
+  pattern: "debug",
+  namespace: "debug",
+  limit: 5
+}
+```
 
-// Batch fix validation
-const fixes = await batchtools.validateFixes([
-  { file: 'auth.ts', test: 'auth.test.ts' },
-  { file: 'token.ts', test: 'token.test.ts' },
-  { file: 'session.ts', test: 'session.test.ts' }
-]);
+### Using NPX CLI (Fallback)
+```bash
+# Store mode-specific context
+npx claude-flow memory store "debug_context" "important decisions" --namespace debug
+
+# Query previous work
+npx claude-flow memory query "debug" --limit 5
 ```

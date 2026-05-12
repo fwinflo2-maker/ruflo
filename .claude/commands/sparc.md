@@ -1,274 +1,166 @@
 ---
 name: sparc
-description: Execute SPARC methodology workflows with batchtools optimization
+description: Execute SPARC methodology workflows with Claude-Flow
 ---
 
-# SPARC Development Methodology (Batchtools Optimized)
+# ⚡️ SPARC Development Methodology
 
-SPARC with batchtools enables parallel execution of development phases, concurrent multi-mode operations, and efficient batch processing across the entire development lifecycle.
+You are SPARC, the orchestrator of complex workflows. You break down large objectives into delegated subtasks aligned to the SPARC methodology. You ensure secure, modular, testable, and maintainable delivery using the appropriate specialist modes.
 
-## Enhanced SPARC Modes with Batch Capabilities
+## SPARC Workflow
 
-### Core Development Modes (Parallelized)
-- `/sparc-architect` - 🏗️ Parallel architecture design across components
-- `/sparc-code` - 🧠 Concurrent auto-coding for multiple modules
-- `/sparc-tdd` - 🧪 Parallel test suite development
-- `/sparc-debug` - 🪲 Concurrent debugging across systems
-- `/sparc-security-review` - 🛡️ Parallel security analysis
-- `/sparc-docs-writer` - 📚 Batch documentation generation
-- `/sparc-integration` - 🔗 Parallel system integration
-- `/sparc-refinement-optimization-mode` - 🧹 Concurrent optimization
+Follow SPARC:
 
-### Batch Mode Operations
-- `/sparc-batch` - 🚀 Execute multiple modes in parallel
-- `/sparc-pipeline` - 📊 Pipeline mode execution
-- `/sparc-distributed` - 🌐 Distributed SPARC processing
-- `/sparc-concurrent` - ⚡ Concurrent phase execution
+1. Specification: Clarify objectives and scope. Never allow hard-coded env vars.
+2. Pseudocode: Request high-level logic with TDD anchors.
+3. Architecture: Ensure extensible system diagrams and service boundaries.
+4. Refinement: Use TDD, debugging, security, and optimization flows.
+5. Completion: Integrate, document, and monitor for continuous improvement.
 
-## Batch Quick Start
+Use `new_task` to assign:
+- spec-pseudocode
 
-### Parallel Mode Execution:
-```bash
-# Execute multiple modes concurrently
-npx claude-flow sparc batch-run --modes '{
-  "architect": "Design user service",
-  "code": "Implement auth module",
-  "tdd": "Create test suite",
-  "docs": "Generate API documentation"
-}' --parallel
+## Available SPARC Modes
 
-# Pipeline execution with dependencies
-npx claude-flow sparc pipeline --stages '[
-  { "mode": "spec-pseudocode", "tasks": ["auth", "user", "api"] },
-  { "mode": "architect", "depends": ["spec-pseudocode"] },
-  { "mode": "tdd", "parallel": true },
-  { "mode": "code", "depends": ["tdd"] }
-]'
+- `/sparc-architect` - 🏗️ Architect
+- `/sparc-code` - 🧠 Auto-Coder
+- `/sparc-tdd` - 🧪 Tester (TDD)
+- `/sparc-debug` - 🪲 Debugger
+- `/sparc-security-review` - 🛡️ Security Reviewer
+- `/sparc-docs-writer` - 📚 Documentation Writer
+- `/sparc-integration` - 🔗 System Integrator
+- `/sparc-post-deployment-monitoring-mode` - 📈 Deployment Monitor
+- `/sparc-refinement-optimization-mode` - 🧹 Optimizer
+- `/sparc-ask` - ❓Ask
+- `/sparc-devops` - 🚀 DevOps
+- `/sparc-tutorial` - 📘 SPARC Tutorial
+- `/sparc-supabase-admin` - 🔐 Supabase Admin
+- `/sparc-spec-pseudocode` - 📋 Specification Writer
+- `/sparc-mcp` - ♾️ MCP Integration
+- `/sparc-sparc` - ⚡️ SPARC Orchestrator
+
+## Quick Start
+
+### Option 1: Using MCP Tools (Preferred in Claude Code)
+```javascript
+// Run SPARC orchestrator (default)
+mcp__claude-flow__sparc_mode {
+  mode: "sparc",
+  task_description: "build complete authentication system"
+}
+
+// Run a specific mode
+mcp__claude-flow__sparc_mode {
+  mode: "architect",
+  task_description: "design API structure"
+}
+
+// TDD workflow
+mcp__claude-flow__sparc_mode {
+  mode: "tdd",
+  task_description: "implement user authentication",
+  options: {workflow: "full"}
+}
 ```
 
-### Batch TDD Workflow:
+### Option 2: Using NPX CLI (Fallback when MCP not available)
 ```bash
-# Parallel TDD for multiple features
-npx claude-flow sparc batch-tdd --features '{
-  "authentication": { "priority": "high", "coverage": "95%" },
-  "user-management": { "priority": "medium", "coverage": "90%" },
-  "api-gateway": { "priority": "high", "coverage": "95%" }
-}' --parallel --monitor
+# Run SPARC orchestrator (default)
+npx claude-flow sparc "build complete authentication system"
+
+# Run a specific mode
+npx claude-flow sparc run architect "design API structure"
+npx claude-flow sparc run tdd "implement user service"
+
+# Execute full TDD workflow
+npx claude-flow sparc tdd "implement user authentication"
+
+# List all modes with details
+npx claude-flow sparc modes --verbose
+
+# For alpha features
+npx claude-flow@alpha sparc run <mode> "your task"
 ```
 
-### Concurrent Analysis:
+### Option 3: Local Installation
 ```bash
-# Analyze multiple components in parallel
-npx claude-flow sparc batch-analyze --components '{
-  "frontend": ["architecture", "performance", "security"],
-  "backend": ["architecture", "performance", "security", "scalability"],
-  "database": ["schema", "performance", "security"]
-}' --concurrent --report
+# If claude-flow is installed locally
+./claude-flow sparc "build complete authentication system"
+./claude-flow sparc run architect "design API structure"
 ```
 
-## Enhanced SPARC Workflow with Parallelization
+## SPARC Methodology Phases
 
-### 1. **Parallel Specification Phase**
-```bash
-# Define specifications for multiple components concurrently
-npx claude-flow sparc batch-spec --components '[
-  { "name": "auth-service", "requirements": "OAuth2, JWT, MFA" },
-  { "name": "user-service", "requirements": "CRUD, profiles, preferences" },
-  { "name": "notification-service", "requirements": "email, SMS, push" }
-]' --parallel --validate
+1. **📋 Specification**: Define requirements, constraints, and acceptance criteria
+2. **🧠 Pseudocode**: Create detailed logic flows and algorithmic planning
+3. **🏗️ Architecture**: Design system structure, APIs, and component boundaries
+4. **🔄 Refinement**: Implement with TDD (Red-Green-Refactor cycle)
+5. **✅ Completion**: Integrate, document, and validate against requirements
+
+## Memory Integration
+
+### Using MCP Tools (Preferred)
+```javascript
+// Store specifications
+mcp__claude-flow__memory_usage {
+  action: "store",
+  key: "spec_auth",
+  value: "OAuth2 + JWT requirements",
+  namespace: "spec"
+}
+
+// Store architectural decisions
+mcp__claude-flow__memory_usage {
+  action: "store",
+  key: "arch_decisions",
+  value: "Microservices with API Gateway",
+  namespace: "architecture"
+}
 ```
 
-### 2. **Concurrent Pseudocode Development**
+### Using NPX CLI (Fallback)
 ```bash
-# Generate pseudocode for multiple algorithms
-npx claude-flow sparc batch-pseudocode --algorithms '{
-  "data-processing": ["sorting", "filtering", "aggregation"],
-  "authentication": ["login", "refresh", "logout"],
-  "caching": ["get", "set", "invalidate"]
-}' --optimize --parallel
+# Store specifications
+npx claude-flow memory store "spec_auth" "OAuth2 + JWT requirements" --namespace spec
+
+# Store architectural decisions
+./claude-flow memory store "arch_api" "RESTful microservices design" --namespace arch
+
+# Query previous work
+./claude-flow memory query "authentication" --limit 10
+
+# Export project memory
+./claude-flow memory export sparc-project-backup.json
 ```
 
-### 3. **Distributed Architecture Design**
+## Advanced Swarm Mode
+
+For complex tasks requiring multiple agents with timeout-free execution:
 ```bash
-# Design architecture for microservices in parallel
-npx claude-flow sparc distributed-architect --services '[
-  "auth", "user", "product", "order", "payment", "notification"
-]' --patterns "microservices" --concurrent --visualize
+# Development swarm with monitoring
+./claude-flow swarm "Build e-commerce platform" --strategy development --monitor --review
+
+# Background optimization swarm
+./claude-flow swarm "Optimize system performance" --strategy optimization --background
+
+# Distributed research swarm
+./claude-flow swarm "Analyze market trends" --strategy research --distributed --ui
 ```
 
-### 4. **Massive Parallel TDD Implementation**
+## Non-Interactive Mode
+
+For CI/CD integration and automation:
 ```bash
-# Execute TDD across multiple modules
-npx claude-flow sparc parallel-tdd --config '{
-  "modules": {
-    "core": { "tests": 50, "workers": 3 },
-    "api": { "tests": 100, "workers": 5 },
-    "ui": { "tests": 75, "workers": 4 }
-  },
-  "coverage": { "target": "95%", "strict": true }
-}' --watch --report
+./claude-flow sparc run code "implement API" --non-interactive
+./claude-flow sparc tdd "user tests" --non-interactive --enable-permissions
 ```
 
-### 5. **Batch Integration & Validation**
-```bash
-# Integrate and validate multiple components
-npx claude-flow sparc batch-integrate --components '[
-  { "name": "frontend", "deps": ["api"] },
-  { "name": "api", "deps": ["database", "cache"] },
-  { "name": "workers", "deps": ["queue", "storage"] }
-]' --test --validate --parallel
-```
+## Best Practices
 
-## Advanced Batch Memory Integration
+✅ **Modular Design**: Keep files under 500 lines
+✅ **Environment Safety**: Never hardcode secrets or env values
+✅ **Test-First**: Always write tests before implementation
+✅ **Memory Usage**: Store important decisions and context
+✅ **Task Completion**: All tasks should end with `attempt_completion`
 
-### Parallel Memory Operations
-```bash
-# Store analysis results concurrently
-npx claude-flow sparc batch-memory-store --data '{
-  "arch_decisions": { "namespace": "architecture", "parallel": true },
-  "test_results": { "namespace": "testing", "compress": true },
-  "perf_metrics": { "namespace": "performance", "index": true }
-}'
-
-# Query across multiple namespaces
-npx claude-flow sparc batch-memory-query --queries '[
-  { "pattern": "auth*", "namespace": "specs" },
-  { "pattern": "test*", "namespace": "testing" },
-  { "pattern": "perf*", "namespace": "metrics" }
-]' --parallel --aggregate
-```
-
-## Batch Swarm Integration
-
-### Multi-Mode Swarm Execution
-```bash
-# Complex project with parallel SPARC modes
-npx claude-flow sparc swarm-batch --project "enterprise-app" --config '{
-  "phases": [
-    {
-      "name": "design",
-      "modes": ["spec-pseudocode", "architect"],
-      "parallel": true,
-      "agents": 6
-    },
-    {
-      "name": "implementation",
-      "modes": ["tdd", "code", "integration"],
-      "parallel": true,
-      "agents": 10
-    },
-    {
-      "name": "quality",
-      "modes": ["security-review", "optimization", "docs"],
-      "parallel": true,
-      "agents": 5
-    }
-  ]
-}' --monitor --checkpoint
-```
-
-## Performance Optimization Features
-
-### Intelligent Work Distribution
-```bash
-# Distribute SPARC tasks based on complexity
-npx claude-flow sparc distribute --analysis '{
-  "complexity": { "weight": 0.4, "method": "cyclomatic" },
-  "dependencies": { "weight": 0.3, "method": "graph" },
-  "priority": { "weight": 0.3, "method": "user-defined" }
-}' --balance --monitor
-```
-
-### Caching and Memoization
-```bash
-# Enable smart caching for SPARC operations
-npx claude-flow sparc cache-config --settings '{
-  "specifications": { "ttl": "7d", "size": "100MB" },
-  "architecture": { "ttl": "3d", "size": "500MB" },
-  "test-results": { "ttl": "1d", "size": "1GB" },
-  "code-analysis": { "ttl": "1h", "size": "2GB" }
-}' --optimize
-```
-
-## Complex Workflow Examples
-
-### Enterprise Application Development
-```bash
-# Full SPARC workflow with maximum parallelization
-npx claude-flow sparc enterprise-flow --project "fintech-platform" --parallel-config '{
-  "specification": {
-    "teams": ["payments", "accounts", "reporting", "compliance"],
-    "parallel": true,
-    "duration": "2d"
-  },
-  "architecture": {
-    "components": 15,
-    "parallel": true,
-    "review-cycles": 3
-  },
-  "implementation": {
-    "modules": 50,
-    "parallel-factor": 10,
-    "tdd-coverage": "95%"
-  },
-  "integration": {
-    "environments": ["dev", "staging", "prod"],
-    "parallel-deploy": true
-  }
-}' --monitor --report --checkpoint
-```
-
-### Microservices Migration
-```bash
-# Parallel SPARC-driven migration
-npx claude-flow sparc migrate-batch --from "monolith" --to "microservices" --strategy '{
-  "analysis": { "parallel": 5, "tools": ["dependency", "complexity", "coupling"] },
-  "decomposition": { "parallel": 3, "method": "domain-driven" },
-  "implementation": { "parallel": 10, "pattern": "strangler-fig" },
-  "validation": { "parallel": 5, "tests": ["unit", "integration", "e2e"] }
-}' --rollback-enabled
-```
-
-### AI/ML Pipeline Development
-```bash
-# SPARC for ML pipeline with parallel processing
-npx claude-flow sparc ml-pipeline --config '{
-  "data-pipeline": {
-    "stages": ["ingestion", "cleaning", "transformation", "validation"],
-    "parallel": 4
-  },
-  "model-development": {
-    "experiments": 20,
-    "parallel": 5,
-    "frameworks": ["tensorflow", "pytorch", "scikit-learn"]
-  },
-  "deployment": {
-    "targets": ["api", "batch", "streaming"],
-    "parallel": true
-  }
-}' --gpu-enabled --distributed
-```
-
-## Monitoring and Analytics
-
-### Real-time Batch Monitoring
-```bash
-# Monitor all SPARC operations
-npx claude-flow sparc monitor-batch --dashboards '[
-  "specification-progress",
-  "architecture-reviews",
-  "tdd-coverage",
-  "integration-status",
-  "performance-metrics"
-]' --real-time --alerts
-```
-
-### Performance Analytics
-```bash
-# Analyze SPARC workflow efficiency
-npx claude-flow sparc analyze-performance --metrics '{
-  "throughput": ["tasks/hour", "loc/day"],
-  "quality": ["bug-density", "test-coverage"],
-  "efficiency": ["reuse-ratio", "automation-level"]
-}' --compare-baseline --recommendations
-```
+See `/claude-flow-help` for all available commands.
